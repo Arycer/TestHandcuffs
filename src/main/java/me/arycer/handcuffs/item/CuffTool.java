@@ -1,4 +1,4 @@
-package me.arycer.handcuffs;
+package me.arycer.handcuffs.item;
 
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -7,8 +7,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-class CuffTool extends Item {
-    CuffTool() {
+public class CuffTool extends Item {
+    public CuffTool() {
         super(new Properties().stacksTo(1));
     }
 

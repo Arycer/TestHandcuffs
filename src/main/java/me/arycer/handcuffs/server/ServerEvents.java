@@ -1,5 +1,7 @@
-package me.arycer.handcuffs;
+package me.arycer.handcuffs.server;
 
+import me.arycer.handcuffs.TestHandcuffs;
+import me.arycer.handcuffs.cuff.CuffPosition;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;

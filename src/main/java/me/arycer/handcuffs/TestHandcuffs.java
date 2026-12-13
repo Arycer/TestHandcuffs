@@ -1,5 +1,8 @@
 package me.arycer.handcuffs;
 
+import me.arycer.handcuffs.item.CuffTool;
+import me.arycer.handcuffs.item.HandcuffsItem;
+import me.arycer.handcuffs.network.CuffNetwork;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;

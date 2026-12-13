@@ -1,7 +1,9 @@
 package me.arycer.handcuffs.client;
 
-import me.arycer.handcuffs.CuffNetwork;
 import me.arycer.handcuffs.TestHandcuffs;
+import me.arycer.handcuffs.client.render.WristAssets;
+import me.arycer.handcuffs.client.render.WristLayer;
+import me.arycer.handcuffs.network.CuffNetwork;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;

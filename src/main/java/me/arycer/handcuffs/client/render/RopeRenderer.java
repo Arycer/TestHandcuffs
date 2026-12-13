@@ -1,10 +1,11 @@
-package me.arycer.handcuffs.client;
+package me.arycer.handcuffs.client.render;
 
+import me.arycer.handcuffs.client.ClientLinks;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import me.arycer.handcuffs.CuffNetwork;
 import me.arycer.handcuffs.TestHandcuffs;
+import me.arycer.handcuffs.network.CuffNetwork;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.AbstractClientPlayer;

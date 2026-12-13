@@ -1,8 +1,8 @@
 package me.arycer.handcuffs.mixin;
 
-import me.arycer.handcuffs.CuffNetwork;
 import me.arycer.handcuffs.client.ClientLinks;
-import me.arycer.handcuffs.client.WristAssets;
+import me.arycer.handcuffs.client.render.WristAssets;
+import me.arycer.handcuffs.network.CuffNetwork;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;

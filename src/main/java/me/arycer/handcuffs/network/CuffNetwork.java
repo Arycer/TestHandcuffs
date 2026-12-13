@@ -1,5 +1,7 @@
-package me.arycer.handcuffs;
+package me.arycer.handcuffs.network;
 
+import me.arycer.handcuffs.TestHandcuffs;
+import me.arycer.handcuffs.cuff.CuffPosition;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkDirection;
@@ -19,7 +21,7 @@ public final class CuffNetwork {
 
     private CuffNetwork() {}
 
-    static void register() {
+    public static void register() {
         CHANNEL.messageBuilder(CuffState.class, 0, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(CuffState::write)
                 .decoder(CuffState::read)
@@ -37,12 +39,12 @@ public final class CuffNetwork {
         ropeReceiver = rope;
     }
 
-    static void broadcastCuff(ServerPlayer captive, CuffState state) {
+    public static void broadcastCuff(ServerPlayer captive, CuffState state) {
         CHANNEL.send(PacketDistributor.TRACKING_ENTITY.with(() -> captive), state);
         send(captive, state);
     }
 
-    static void broadcastRope(ServerPlayer carrier, ServerPlayer captive, RopeState state) {
+    public static void broadcastRope(ServerPlayer carrier, ServerPlayer captive, RopeState state) {
         if (carrier != null) {
             CHANNEL.send(PacketDistributor.TRACKING_ENTITY.with(() -> carrier), state);
             send(carrier, state);
@@ -53,16 +55,16 @@ public final class CuffNetwork {
         }
     }
 
-    static void send(ServerPlayer viewer, CuffState state) {
+    public static void send(ServerPlayer viewer, CuffState state) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> viewer), state);
     }
 
-    static void send(ServerPlayer viewer, RopeState state) {
+    public static void send(ServerPlayer viewer, RopeState state) {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> viewer), state);
     }
 
     public record CuffState(UUID captive, boolean active, CuffPosition position) {
-        static CuffState cleared(UUID captive) {
+        public static CuffState cleared(UUID captive) {
             return new CuffState(captive, false, null);
         }
 
@@ -84,11 +86,11 @@ public final class CuffNetwork {
     }
 
     public record RopeState(UUID captive, boolean active, UUID carrier, int carrierId) {
-        static RopeState active(UUID captive, UUID carrier, int carrierId) {
+        public static RopeState active(UUID captive, UUID carrier, int carrierId) {
             return new RopeState(captive, true, carrier, carrierId);
         }
 
-        static RopeState cleared(UUID captive) {
+        public static RopeState cleared(UUID captive) {
             return new RopeState(captive, false, null, 0);
         }
 

@@ -1,6 +1,6 @@
-package me.arycer.handcuffs;
+package me.arycer.handcuffs.item;
 
-import me.arycer.handcuffs.client.HandcuffsRenderer;
+import me.arycer.handcuffs.client.render.HandcuffsRenderer;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import software.bernie.geckolib.animatable.GeoItem;

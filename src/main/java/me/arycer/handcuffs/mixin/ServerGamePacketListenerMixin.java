@@ -1,6 +1,6 @@
 package me.arycer.handcuffs.mixin;
 
-import me.arycer.handcuffs.CuffLinks;
+import me.arycer.handcuffs.server.CuffLinks;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;

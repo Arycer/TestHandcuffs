@@ -1,5 +1,7 @@
-package me.arycer.handcuffs;
+package me.arycer.handcuffs.server;
 
+import me.arycer.handcuffs.cuff.CuffPosition;
+import me.arycer.handcuffs.network.CuffNetwork;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;

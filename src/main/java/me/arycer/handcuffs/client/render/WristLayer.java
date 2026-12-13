@@ -1,5 +1,6 @@
-package me.arycer.handcuffs.client;
+package me.arycer.handcuffs.client.render;
 
+import me.arycer.handcuffs.client.ClientLinks;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import me.arycer.handcuffs.TestHandcuffs;
@@ -11,10 +12,10 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 
-final class WristLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
+public final class WristLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
     private static final RenderType METAL = RenderType.entityCutoutNoCull(TestHandcuffs.id("textures/item/handcuffs.png"));
 
-    WristLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) {
+    public WristLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) {
         super(parent);
     }
 

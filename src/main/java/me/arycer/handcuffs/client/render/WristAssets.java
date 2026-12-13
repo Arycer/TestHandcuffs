@@ -1,11 +1,11 @@
-package me.arycer.handcuffs.client;
+package me.arycer.handcuffs.client.render;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import me.arycer.handcuffs.CuffPosition;
 import me.arycer.handcuffs.TestHandcuffs;
+import me.arycer.handcuffs.cuff.CuffPosition;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Map;
 
 public final class WristAssets extends SimplePreparableReloadListener<WristAssets.Data> {
-    static final WristAssets INSTANCE = new WristAssets();
+    public static final WristAssets INSTANCE = new WristAssets();
     private static final Gson GSON = new Gson();
     private Data data;
 

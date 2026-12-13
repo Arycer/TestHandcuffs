@@ -1,4 +1,4 @@
-package me.arycer.handcuffs;
+package me.arycer.handcuffs.cuff;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;

@@ -1,6 +1,6 @@
 package me.arycer.handcuffs.client;
 
-import me.arycer.handcuffs.CuffNetwork;
+import me.arycer.handcuffs.network.CuffNetwork;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
 import net.minecraft.client.gui.screens.inventory.BookEditScreen;
