@@ -1,0 +1,22 @@
+{
+  "itemGroup.testhandcuffs": "TestHandcuffs",
+  "item.testhandcuffs.handcuffs": "Handcuffs",
+  "item.testhandcuffs.handcuff_key": "Handcuff Key",
+  "message.testhandcuffs.front": "hands in front",
+  "message.testhandcuffs.back": "hands behind",
+  "message.testhandcuffs.applied": "You cuffed %1$s (%2$s).",
+  "message.testhandcuffs.cuffed": "%1$s cuffed you (%2$s).",
+  "message.testhandcuffs.position_changed": "You moved %1$s's cuffs to %2$s.",
+  "message.testhandcuffs.position_changed_target": "Your hands are now %s.",
+  "message.testhandcuffs.unlocked": "You released %s.",
+  "message.testhandcuffs.released": "You are no longer in handcuffs.",
+  "message.testhandcuffs.link_ended": "The tether has come loose.",
+  "message.testhandcuffs.rope_held": "You took the rope from %1$s. Move away to pull; Shift-right-click another player to tie them together. Shift-right-click %1$s again to let go.",
+  "message.testhandcuffs.rope_taken": "%1$s took the rope attached to your cuffs.",
+  "message.testhandcuffs.rope_released": "You let go of the rope.",
+  "message.testhandcuffs.rope_linked": "%1$s and %2$s are tied together: %1$s pulls %2$s.",
+  "message.testhandcuffs.rope_unbound": "You released the rope from %s.",
+  "message.testhandcuffs.not_cuffed": "That player is not cuffed.",
+  "message.testhandcuffs.already_cuffed": "That player is already cuffed.",
+  "message.testhandcuffs.busy": "That player is already part of another tether."
+}

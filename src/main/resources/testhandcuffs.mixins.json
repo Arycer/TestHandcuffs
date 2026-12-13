@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "me.arycer.handcuffs.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "testhandcuffs.refmap.json",
+  "mixins": ["ServerGamePacketListenerMixin"],
+  "client": ["PlayerModelMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

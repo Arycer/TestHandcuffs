@@ -1,0 +1,114 @@
+plugins {
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '6.0.36'
+    id 'org.spongepowered.mixin' version '0.7.38'
+}
+
+group = 'me.arycer.handcuffs'
+version = '1.0.0'
+
+base {
+    archivesName = 'testhandcuffs'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file("run/${name}")
+            jvmArg '-Xms256m'
+            jvmArg '-Xmx1G'
+            mods {
+                testhandcuffs { source sourceSets.main }
+            }
+        }
+        client {
+            arg '--username'
+            arg 'CuffTester1'
+            arg '--uuid'
+            arg '11111111-1111-4111-8111-111111111111'
+            arg '--quickPlayMultiplayer'
+            arg '127.0.0.1:25565'
+        }
+        client2 {
+            parent null, 'client'
+            inheritArgs false
+            arg '--launchTarget'
+            arg 'forgeclientuserdev'
+            arg '--version'
+            arg 'MOD_DEV'
+            arg '--assetIndex'
+            arg '5'
+            arg '--assetsDir'
+            arg 'C:/Users/conta/.gradle/caches/forge_gradle/assets'
+            arg '--gameDir'
+            arg '.'
+            arg '--fml.forgeVersion'
+            arg '47.4.28'
+            arg '--fml.mcVersion'
+            arg '1.20.1'
+            arg '--fml.forgeGroup'
+            arg 'net.minecraftforge'
+            arg '--fml.mcpVersion'
+            arg '20230612.114412'
+            arg '--username'
+            arg 'CuffTester2'
+            arg '--uuid'
+            arg '22222222-2222-4222-8222-222222222222'
+            arg '--quickPlayMultiplayer'
+            arg '127.0.0.1:25565'
+        }
+        client3 {
+            parent null, 'client'
+            inheritArgs false
+            arg '--launchTarget'
+            arg 'forgeclientuserdev'
+            arg '--version'
+            arg 'MOD_DEV'
+            arg '--assetIndex'
+            arg '5'
+            arg '--assetsDir'
+            arg 'C:/Users/conta/.gradle/caches/forge_gradle/assets'
+            arg '--gameDir'
+            arg '.'
+            arg '--fml.forgeVersion'
+            arg '47.4.28'
+            arg '--fml.mcVersion'
+            arg '1.20.1'
+            arg '--fml.forgeGroup'
+            arg 'net.minecraftforge'
+            arg '--fml.mcpVersion'
+            arg '20230612.114412'
+            arg '--username'
+            arg 'CuffTester3'
+            arg '--uuid'
+            arg '33333333-3333-4333-8333-333333333333'
+            arg '--quickPlayMultiplayer'
+            arg '127.0.0.1:25565'
+        }
+        server { args '--nogui' }
+    }
+}
+
+mixin {
+    add sourceSets.main, 'testhandcuffs.refmap.json'
+    config 'testhandcuffs.mixins.json'
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.28'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar', Jar).configure {
+    manifest.attributes('MixinConfigs': 'testhandcuffs.mixins.json')
+    finalizedBy 'reobfJar'
+}

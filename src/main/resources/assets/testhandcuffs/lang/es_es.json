@@ -1,0 +1,22 @@
+{
+  "itemGroup.testhandcuffs": "TestHandcuffs",
+  "item.testhandcuffs.handcuffs": "Esposas",
+  "item.testhandcuffs.handcuff_key": "Llave de esposas",
+  "message.testhandcuffs.front": "manos delante",
+  "message.testhandcuffs.back": "manos detrás",
+  "message.testhandcuffs.applied": "Has esposado a %1$s (%2$s).",
+  "message.testhandcuffs.cuffed": "%1$s te ha esposado (%2$s).",
+  "message.testhandcuffs.position_changed": "Has cambiado las esposas de %1$s a %2$s.",
+  "message.testhandcuffs.position_changed_target": "Ahora tienes las manos %s.",
+  "message.testhandcuffs.unlocked": "Has liberado a %s.",
+  "message.testhandcuffs.released": "Ya no estás esposado.",
+  "message.testhandcuffs.link_ended": "La cuerda se ha soltado.",
+  "message.testhandcuffs.rope_held": "Has sacado la cuerda de %1$s. Aléjate para tirar; haz Shift + clic derecho sobre otro jugador para unirlos. Repite sobre %1$s para soltarla.",
+  "message.testhandcuffs.rope_taken": "%1$s ha tomado la cuerda que te une.",
+  "message.testhandcuffs.rope_released": "Has soltado la cuerda.",
+  "message.testhandcuffs.rope_linked": "%1$s y %2$s están unidos: %1$s arrastra a %2$s.",
+  "message.testhandcuffs.rope_unbound": "Has soltado la cuerda de %s.",
+  "message.testhandcuffs.not_cuffed": "Ese jugador no está esposado.",
+  "message.testhandcuffs.already_cuffed": "Ese jugador ya está esposado.",
+  "message.testhandcuffs.busy": "Ese jugador ya forma parte de otra cuerda."
+}
