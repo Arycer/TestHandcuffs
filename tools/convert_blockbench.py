@@ -1,9 +1,7 @@
-"""Convert the supplied Blockbench 4.10 files into Forge item and wrist assets."""
+"""Convert the Blockbench models into the handcuff item and wrist assets used by the mod."""
 import base64
 import json
 import math
-import struct
-import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -127,37 +125,6 @@ def wrist_mesh(ring, elements, center):
     return result
 
 
-def write_key_sprite():
-    art = (
-        "................",
-        ".........####...",
-        "........#lsls#..",
-        "........#l..s#..",
-        "........#l..s#..",
-        ".......#lsssd#..",
-        "......#lssd##...",
-        ".....#lsdd#.....",
-        "....#lsd##......",
-        "...#lsds#.......",
-        "..#lsdd#........",
-        ".#lsd#.#........",
-        ".#ldsd#.........",
-        ".#dd##..........",
-        "..##............",
-        "................",
-    )
-    palette = {".": (0, 0, 0, 0), "#": (54, 45, 37, 255), "l": (255, 223, 145, 255),
-               "s": (220, 162, 76, 255), "d": (154, 102, 52, 255)}
-
-    def chunk(tag, data):
-        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data))
-
-    raster = b"".join(b"\0" + b"".join(bytes(palette[p]) for p in row) for row in art)
-    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 16, 16, 8, 6, 0, 0, 0))
-    png += chunk(b"IDAT", zlib.compress(raster)) + chunk(b"IEND", b"")
-    write("textures/item/handcuff_key.png", png)
-
-
 def main():
     cuffs = read_model("handcuffs.bbmodel")
     player = read_model("handcuffanim.bbmodel")
@@ -173,7 +140,6 @@ def main():
         "left": wrist_mesh(left["children"][0], elements, (-5.0067, 18.7663, 6.1764)),
     }
     write("geometry/wrists.json", json.dumps(data, separators=(",", ":")) + "\n")
-    write_key_sprite()
 
 
 if __name__ == "__main__":
