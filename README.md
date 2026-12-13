@@ -18,7 +18,7 @@ Instala Forge 1.20.1 en el servidor y en todos los clientes. Copia `build/libs/t
 | Soltar la cuerda que llevas | Shift + clic derecho otra vez sobre el jugador esposado |
 | Liberar | Clic derecho con la llave sobre un jugador esposado o uno de los extremos de la cuerda |
 
-Las esposas y la llave son reutilizables. La pestaña creativa **TestHandcuffs** contiene ambos objetos. En una mesa de crafteo coloca seis lingotes de hierro en las dos columnas exteriores y una cadena en el centro para fabricar las esposas. Para la llave, usa dos pepitas de oro en la parte superior de la columna central y una pepita de hierro en cada esquina opuesta (arriba a la derecha y abajo a la izquierda).
+Las esposas y la llave son reutilizables. La pestaña creativa **TestHandcuffs** contiene ambos objetos.
 
 El jugador esposado puede caminar y mirar. El servidor bloquea ataques, rotura de bloques, uso de objetos, interacción con bloques y entidades, recogida y manipulación de objetos del inventario. Un jugador puede estar en una sola cuerda a la vez; quien pone las esposas puede esposar a varios jugadores. Se necesita el alcance de interacción normal y una línea de visión para aplicar, cambiar o quitar las esposas y para usar la cuerda.
 
