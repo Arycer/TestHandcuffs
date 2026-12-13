@@ -93,22 +93,67 @@ def normals(quad):
     return tuple(n / length for n in cross) if length > 1e-10 else None
 
 
-def write_item(mesh):
-    mesh = [quad for quad in mesh if normals(quad) is not None]
+def write_gecko_item(model, elements):
+    open_pose = keyframe_rotations(model)["open"]
+    mesh = mesh_for(model["outliner"], elements, open_pose)
     axes = list(zip(*(vertex[:3] for quad in mesh for vertex in quad)))
-    centers = [(min(axis) + max(axis)) / 2 for axis in axes]
-    scale = 0.96 / max(max(axis) - min(axis) for axis in axes)
-    lines = ["mtllib handcuffs.mtl", "o handcuffs", "usemtl metal"]
-    for index, quad in enumerate(mesh):
-        for x, y, z, u, v in quad:
-            transformed = [(p - center) * scale + 0.5 for p, center in zip((x, y, z), centers)]
-            lines.append("v " + " ".join(f"{p:.6f}" for p in transformed))
-            lines.append(f"vt {u:.6f} {v:.6f}")
-        lines.append("vn " + " ".join(f"{n:.6f}" for n in normals(quad)))
-        indices = range(4 * index + 1, 4 * index + 5)
-        lines.append("f " + " ".join(f"{i}/{i}/{index + 1}" for i in indices))
-    write("models/item/handcuffs.obj", "\n".join(lines) + "\n")
-    write("models/item/handcuffs.mtl", "newmtl metal\nKd 1.0 1.0 1.0\nmap_Kd #metal\n")
+    center = [(min(axis) + max(axis)) / 2 for axis in axes]
+    scale = 16 * 0.96 / max(max(axis) - min(axis) for axis in axes)
+
+    def coordinates(point):
+        return [round((p - c) * scale, 6) for p, c in zip(point, center)]
+
+    def cube_data(cube):
+        faces = {}
+        for face, properties in cube["faces"].items():
+            if properties.get("texture") is not None:
+                u0, v0, u1, v1 = properties["uv"]
+                faces[face] = {"uv": [u0, v0], "uv_size": [u1 - u0, v1 - v0]}
+        return {
+            "origin": coordinates(cube["from"]),
+            "size": [round((end - start) * scale, 6)
+                     for start, end in zip(cube["from"], cube["to"])],
+            "uv": faces,
+        }
+
+    def bones_for(group, parent=None):
+        bone = {"name": group["name"], "pivot": coordinates(group["origin"])}
+        if parent is not None:
+            bone["parent"] = parent
+        if any(group.get("rotation", ())):
+            bone["rotation"] = group["rotation"]
+        cubes = [cube_data(elements[child]) for child in group["children"] if isinstance(child, str)]
+        if cubes:
+            bone["cubes"] = cubes
+        yield bone
+        for child in group["children"]:
+            if isinstance(child, dict):
+                yield from bones_for(child, group["name"])
+
+    geometry = {
+        "format_version": "1.12.0",
+        "minecraft:geometry": [{
+            "description": {
+                "identifier": "geometry.testhandcuffs.handcuffs",
+                "texture_width": model["resolution"]["width"],
+                "texture_height": model["resolution"]["height"],
+            },
+            "bones": [bone for group in model["outliner"] for bone in bones_for(group)],
+        }],
+    }
+    write("geo/handcuffs.geo.json", json.dumps(geometry, indent=2) + "\n")
+
+    animation = {
+        "format_version": "1.8.0",
+        "animations": {
+            "open": {
+                "loop": True,
+                "animation_length": 1,
+                "bones": {name: {"rotation": rotation} for name, rotation in open_pose.items()},
+            },
+        },
+    }
+    write("animations/handcuffs.animation.json", json.dumps(animation, indent=2) + "\n")
 
 
 def wrist_mesh(ring, elements, center):
@@ -132,7 +177,7 @@ def main():
     image = cuffs["textures"][0]["source"].split(",", 1)[1]
     write("textures/item/handcuffs.png", base64.b64decode(image))
     elements = {element["uuid"]: element for element in cuffs["elements"]}
-    write_item(mesh_for(cuffs["outliner"], elements, keyframe_rotations(cuffs)["open"]))
+    write_gecko_item(cuffs, elements)
     right, left = cuffs["outliner"][0]["children"]
     data = {
         "poses": keyframe_rotations(player),

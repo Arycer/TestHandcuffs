@@ -1,11 +1,7 @@
 {
-  "loader": "forge:obj",
-  "model": "testhandcuffs:models/item/handcuffs.obj",
-  "automatic_culling": false,
-  "emissive_ambient": false,
+  "parent": "builtin/entity",
   "gui_light": "side",
   "textures": {
-    "metal": "testhandcuffs:item/handcuffs",
     "particle": "testhandcuffs:item/handcuffs"
   },
   "display": {

@@ -1,0 +1,25 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "open": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "bone3": {
+          "rotation": [
+            0.0,
+            0.0,
+            -230.0
+          ]
+        },
+        "bone4": {
+          "rotation": [
+            0.0,
+            0.0,
+            230.0
+          ]
+        }
+      }
+    }
+  }
+}

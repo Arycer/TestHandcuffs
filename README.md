@@ -1,10 +1,10 @@
 # TestHandcuffs
 
-Mod multijugador para Minecraft Java Edition 1.20.1, Forge 47.4.28 y Java 17. El identificador del mod es `testhandcuffs`.
+Mod multijugador para Minecraft Java Edition 1.20.1, Forge 47.4.28 y Java 17. Esta variante usa GeckoLib 4.8.6. El identificador del mod es `testhandcuffs`.
 
 ## Instalación
 
-Instala Forge 1.20.1 en el servidor y en todos los clientes. Copia `build/libs/testhandcuffs-1.0.0.jar` a la carpeta `mods` de cada instalación. El JAR incluye los recursos y usa Mixin, que ya viene con Forge. [Descargas de Forge para 1.20.1](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html)
+Instala Forge 1.20.1 en el servidor y en todos los clientes. Instala GeckoLib 4.8.6 para Forge 1.20.1 en el servidor y en todos los clientes. Copia `build/libs/testhandcuffs-1.0.0-geckolib.jar` a la carpeta `mods` de cada instalación. El JAR incluye los recursos y usa Mixin, que ya viene con Forge. [Descargas de Forge para 1.20.1](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html)
 
 ## Controles
 
@@ -32,7 +32,7 @@ Abre la carpeta raíz como proyecto Gradle en IntelliJ IDEA y elige un JDK 17 co
 .\gradlew.bat build -x test
 ```
 
-En Linux o macOS, usa `sh ./gradlew build -x test`. El JAR reobfuscado queda en `build/libs/testhandcuffs-1.0.0.jar`. [Documentación de desarrollo de Forge](https://docs.minecraftforge.net/en/1.20.1/gettingstarted/)
+En Linux o macOS, usa `sh ./gradlew build -x test`. El JAR reobfuscado queda en `build/libs/testhandcuffs-1.0.0-geckolib.jar`. [Documentación de desarrollo de Forge](https://docs.minecraftforge.net/en/1.20.1/gettingstarted/)
 
 ## Modelos y animación
 

@@ -11,6 +11,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.minecraft.core.registries.Registries;
+import software.bernie.geckolib.GeckoLib;
 
 @Mod(TestHandcuffs.ID)
 public final class TestHandcuffs {
@@ -18,7 +19,7 @@ public final class TestHandcuffs {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ID);
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
 
-    public static final RegistryObject<Item> HANDCUFFS = ITEMS.register("handcuffs", CuffTool::new);
+    public static final RegistryObject<Item> HANDCUFFS = ITEMS.register("handcuffs", HandcuffsItem::new);
     public static final RegistryObject<Item> KEY = ITEMS.register("handcuff_key", CuffTool::new);
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("items", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.testhandcuffs"))
@@ -29,6 +30,7 @@ public final class TestHandcuffs {
             }).build());
 
     public TestHandcuffs(FMLJavaModLoadingContext context) {
+        GeckoLib.initialize();
         IEventBus bus = context.getModEventBus();
         ITEMS.register(bus);
         TABS.register(bus);
