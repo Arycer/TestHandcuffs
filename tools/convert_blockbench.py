@@ -94,8 +94,7 @@ def normals(quad):
 
 
 def write_gecko_item(model, elements):
-    open_pose = keyframe_rotations(model)["open"]
-    mesh = mesh_for(model["outliner"], elements, open_pose)
+    mesh = mesh_for(model["outliner"], elements, {})
     axes = list(zip(*(vertex[:3] for quad in mesh for vertex in quad)))
     center = [(min(axis) + max(axis)) / 2 for axis in axes]
     scale = 16 * 0.96 / max(max(axis) - min(axis) for axis in axes)
@@ -143,17 +142,27 @@ def write_gecko_item(model, elements):
     }
     write("geo/handcuffs.geo.json", json.dumps(geometry, indent=2) + "\n")
 
-    animation = {
-        "format_version": "1.8.0",
-        "animations": {
-            "open": {
-                "loop": True,
-                "animation_length": 1,
-                "bones": {name: {"rotation": rotation} for name, rotation in open_pose.items()},
-            },
-        },
-    }
+    animation = {"format_version": "1.8.0", "animations": {}}
     write("animations/handcuffs.animation.json", json.dumps(animation, indent=2) + "\n")
+
+
+def compact_ring_edge(value):
+    # Keep the opening around the arm and thin only the metal outside it.
+    inner_edge = 2.4
+    if abs(value) <= inner_edge:
+        return value
+    return math.copysign(inner_edge + (abs(value) - inner_edge) * 0.65, value)
+
+
+def wrist_poses(model):
+    poses = keyframe_rotations(model)
+    # Mirror the arms and reduce inward tilt so the wrists stay side by side.
+    for pose, roll in (("handcuffsfront", 14), ("handcuffs", 16)):
+        arms = poses[pose]
+        pitch = sum(arms[arm][0] for arm in ("right_arm", "left_arm")) / 2
+        arms["right_arm"] = [pitch, 0, -roll]
+        arms["left_arm"] = [pitch, 0, roll]
+    return poses
 
 
 def wrist_mesh(ring, elements, center):
@@ -161,8 +170,9 @@ def wrist_mesh(ring, elements, center):
     quads = mesh_for(ring["children"], elements, {})
     result = []
     for quad in quads:
-        points = [[(x - center[0]) * 1.07 / 16, (z - center[2]) / 16 + 9.25 / 16,
-                   -(y - center[1]) * 1.07 / 16, u, v] for x, y, z, u, v in quad]
+        points = [[compact_ring_edge((x - center[0]) * 1.07) / 16,
+                   ((z - center[2]) * 0.8 + 9.25) / 16,
+                   compact_ring_edge(-(y - center[1]) * 1.07) / 16, u, v] for x, y, z, u, v in quad]
         normal = normals(points)
         if normal is not None:
             result.append({"points": [[round(p, 6) for p in vertex] for vertex in points],
@@ -178,9 +188,13 @@ def main():
     write("textures/item/handcuffs.png", base64.b64decode(image))
     elements = {element["uuid"]: element for element in cuffs["elements"]}
     write_gecko_item(cuffs, elements)
+    write_wrists(cuffs, player, elements)
+
+
+def write_wrists(cuffs, player, elements):
     right, left = cuffs["outliner"][0]["children"]
     data = {
-        "poses": keyframe_rotations(player),
+        "poses": wrist_poses(player),
         "right": wrist_mesh(right["children"][0], elements, (3.5, 18.7724, 6.1634)),
         "left": wrist_mesh(left["children"][0], elements, (-5.0067, 18.7663, 6.1764)),
     }

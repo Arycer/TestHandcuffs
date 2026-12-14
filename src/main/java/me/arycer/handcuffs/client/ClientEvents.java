@@ -4,7 +4,12 @@ import me.arycer.handcuffs.TestHandcuffs;
 import me.arycer.handcuffs.client.render.WristAssets;
 import me.arycer.handcuffs.client.render.WristLayer;
 import me.arycer.handcuffs.network.CuffNetwork;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraftforge.api.distmarker.Dist;
@@ -30,10 +35,26 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void onClick(InputEvent.InteractionKeyMappingTriggered event) {
-        if (ClientLinks.isLocalPlayerCuffed()) {
-            event.setSwingHand(false);
+        if (!ClientLinks.isLocalPlayerCuffed()) {
+            return;
+        }
+        event.setSwingHand(false);
+        if (!canUseWhileCuffed(event, Minecraft.getInstance())) {
             event.setCanceled(true);
         }
+    }
+
+    private static boolean canUseWhileCuffed(InputEvent.InteractionKeyMappingTriggered event, Minecraft minecraft) {
+        if (!event.isUseItem() || minecraft.player == null || minecraft.hitResult == null) {
+            return false;
+        }
+        ItemStack held = minecraft.player.getItemInHand(event.getHand());
+        if (held.is(TestHandcuffs.KEY.get())) {
+            return minecraft.hitResult.getType() == HitResult.Type.MISS;
+        }
+        return minecraft.player.isShiftKeyDown() && held.is(TestHandcuffs.HANDCUFFS.get())
+                && minecraft.hitResult instanceof EntityHitResult hit && hit.getEntity() instanceof Player
+                && hit.getEntity() != minecraft.player;
     }
 
     @SubscribeEvent

@@ -58,11 +58,8 @@ public final class RopeRenderer {
             }
 
             float partial = event.getPartialTick();
-            CuffNetwork.CuffState cuffs = ClientLinks.getCuffs(captive.getUUID());
-            Vec3 from = cuffs == null
-                    ? captive.getRopeHoldPosition(partial)
-                    : wristPosition(captive, cuffs, partial);
-            Vec3 to = carrier.getRopeHoldPosition(partial);
+            Vec3 from = ropeEnd(captive, partial);
+            Vec3 to = ropeEnd(carrier, partial);
             double distance = from.distanceTo(to);
             if (distance < 0.04 || distance > 25) {
                 continue;
@@ -77,8 +74,18 @@ public final class RopeRenderer {
         BUFFER.endBatch(RenderType.leash());
     }
 
+    private static Vec3 ropeEnd(Entity entity, float partial) {
+        if (entity instanceof AbstractClientPlayer player) {
+            CuffNetwork.CuffState cuffs = ClientLinks.getCuffs(player.getUUID());
+            if (cuffs != null) {
+                return wristPosition(player, cuffs, partial);
+            }
+        }
+        return entity.getRopeHoldPosition(partial);
+    }
+
     private static Vec3 wristPosition(AbstractClientPlayer player, CuffNetwork.CuffState cuffs, float partial) {
-        Vector3f arm = WristAssets.wristOffset(cuffs.position());
+        Vector3f arm = WristAssets.wristOffset(cuffs.position(), "slim".equals(player.getModelName()));
         double shoulder = player.isCrouching() ? 5.2 / 16 : 2.0 / 16;
         double crouchOffset = player.isCrouching() ? -0.125 : 0;
         float bodyYaw = Mth.rotLerp(partial, player.yBodyRotO, player.yBodyRot);

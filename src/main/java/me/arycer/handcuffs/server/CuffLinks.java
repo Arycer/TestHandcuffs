@@ -31,9 +31,43 @@ public final class CuffLinks {
         return CUFFS.containsKey(player.getUUID());
     }
 
+    static void cuffSelf(ServerPlayer player) {
+        if (eligible(player) && !isCuffed(player)) {
+            applyCuffs(player, player, CuffPosition.FRONT);
+        }
+    }
+
+    static boolean isSelfCuffed(ServerPlayer player) {
+        CuffBinding binding = CUFFS.get(player.getUUID());
+        return binding != null && binding.cuffer().equals(player.getUUID());
+    }
+
+    static void tetherSelf(ServerPlayer actor, ServerPlayer target) {
+        if (!isSelfCuffed(actor) || !canInteract(actor, target)) {
+            return;
+        }
+
+        UUID actorId = actor.getUUID();
+        UUID targetId = target.getUUID();
+        if (isRopeBusy(actorId) || isRopeBusy(targetId)) {
+            tell(actor, "message.testhandcuffs.busy");
+            return;
+        }
+
+        RopeLink link = new RopeLink(targetId, actorId);
+        addRope(link);
+        publishRope(target, actor, link);
+        tell(actor, "message.testhandcuffs.self_tethered", target.getDisplayName());
+        tell(target, "message.testhandcuffs.self_tethered_target", actor.getDisplayName());
+    }
+
+    private static boolean canInteract(ServerPlayer actor, ServerPlayer target) {
+        return eligible(actor) && eligible(target) && actor != target && actor.level() == target.level()
+                && actor.canReach(target, 0) && actor.hasLineOfSight(target);
+    }
+
     static void use(ServerPlayer actor, ServerPlayer target, boolean key, CuffPosition clickedPosition) {
-        if (!eligible(actor) || !eligible(target) || actor == target || actor.level() != target.level()
-                || !actor.canReach(target, 0) || !actor.hasLineOfSight(target) || isCuffed(actor)) {
+        if (!canInteract(actor, target) || isCuffed(actor)) {
             return;
         }
 
@@ -70,6 +104,10 @@ public final class CuffLinks {
         }
         publishCuffs(target, position);
         Component localizedPosition = Component.translatable(position.translation());
+        if (actor == target) {
+            tell(actor, "message.testhandcuffs.self_cuffed");
+            return;
+        }
         tell(actor, "message.testhandcuffs.applied", target.getDisplayName(), localizedPosition);
         tell(target, "message.testhandcuffs.cuffed", actor.getDisplayName(), localizedPosition);
     }
@@ -129,13 +167,11 @@ public final class CuffLinks {
         tell(target, "message.testhandcuffs.rope_linked", firstName, secondName);
     }
 
-    private static void useKey(ServerPlayer actor, ServerPlayer target) {
+    static void useKey(ServerPlayer actor, ServerPlayer target) {
         UUID targetId = target.getUUID();
         CuffBinding binding = CUFFS.remove(targetId);
         if (binding != null) {
             CuffNetwork.broadcastCuff(target, CuffNetwork.CuffState.cleared(targetId));
-            tell(target, "message.testhandcuffs.released");
-
             ServerPlayer cuffer = actor.server.getPlayerList().getPlayer(binding.cuffer());
             if (cuffer != null && !cuffer.equals(actor)) {
                 tell(cuffer, "message.testhandcuffs.link_ended");
@@ -143,7 +179,10 @@ public final class CuffLinks {
 
             cancelHeldRopesFor(actor.server, targetId);
             removeRopesForPlayer(actor.server, targetId, true);
-            tell(actor, "message.testhandcuffs.unlocked", target.getDisplayName());
+            tell(target, "message.testhandcuffs.released");
+            if (actor != target) {
+                tell(actor, "message.testhandcuffs.unlocked", target.getDisplayName());
+            }
             return;
         }
 

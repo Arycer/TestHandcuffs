@@ -15,12 +15,15 @@ Instala Forge 1.20.1 en el servidor y en todos los clientes. Instala GeckoLib 4.
 | Cambiar la posición de las esposas | El jugador que las puso hace clic derecho en el lado opuesto del mismo jugador |
 | Sacar la cuerda y arrastrar | Shift + clic derecho sobre un jugador esposado; al alejarte más de 5 bloques, lo arrastras |
 | Atar dos jugadores entre sí | Mientras tienes la cuerda, Shift + clic derecho sobre otro jugador. El primero arrastra al segundo |
+| Esposarte | Con las esposas en mano, haz Shift + clic derecho al aire para esposarte las manos por delante |
+| Atarte a otro jugador | Despu?s de esposarte, haz Shift + clic derecho sobre otro jugador con las esposas en mano. Ese jugador tira de ti al alejarse |
 | Soltar la cuerda que llevas | Shift + clic derecho otra vez sobre el jugador esposado |
+| Quitarte las esposas | Clic derecho al aire con la llave en mano |
 | Liberar | Clic derecho con la llave sobre un jugador esposado o uno de los extremos de la cuerda |
 
 Las esposas y la llave son reutilizables. La pestaña creativa **TestHandcuffs** contiene ambos objetos.
 
-El jugador esposado puede caminar y mirar. El servidor bloquea ataques, rotura de bloques, uso de objetos, interacción con bloques y entidades, recogida y manipulación de objetos del inventario. Un jugador puede estar en una sola cuerda a la vez; quien pone las esposas puede esposar a varios jugadores. Se necesita el alcance de interacción normal y una línea de visión para aplicar, cambiar o quitar las esposas y para usar la cuerda.
+El jugador esposado puede caminar y mirar. Puedes usar las esposas para atarte a otro jugador si te esposaste t? mismo. El servidor bloquea ataques, rotura de bloques, uso de objetos, interacción con bloques y entidades, recogida y manipulación de objetos del inventario. Un jugador puede estar en una sola cuerda a la vez; quien pone las esposas puede esposar a varios jugadores. Se necesita el alcance de interacción normal y una línea de visión para aplicar, cambiar o quitar las esposas y para usar la cuerda.
 
 La cuerda solo aparece cuando se saca o se ata entre dos jugadores. Empieza a tirar al superar 5 bloques. A más de 7 bloques el servidor también corrige la posición respetando las colisiones. El enlace se suelta si la distancia supera 24 bloques de golpe o sigue por encima de 7 durante 100 ticks consecutivos. También se suelta al morir, desconectarse, entrar en modo espectador o cambiar de dimensión cualquiera de sus extremos. Los estados de esposas y cuerda duran lo que dure la sesión del servidor.
 

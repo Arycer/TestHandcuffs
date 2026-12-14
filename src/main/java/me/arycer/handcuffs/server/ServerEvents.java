@@ -25,9 +25,40 @@ public final class ServerEvents {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onInteract(PlayerInteractEvent event) {
         if (event.isCancelable() && event.getEntity() instanceof ServerPlayer player && CuffLinks.isCuffed(player)) {
+            if (event instanceof PlayerInteractEvent.RightClickItem && event.getItemStack().is(TestHandcuffs.KEY.get())) {
+                return;
+            }
+            if (event instanceof PlayerInteractEvent.EntityInteractSpecific specific
+                    && specific.getTarget() instanceof ServerPlayer
+                    && canTetherSelf(player, specific.getItemStack())) {
+                return;
+            }
             event.setCancellationResult(InteractionResult.FAIL);
             event.setCanceled(true);
         }
+    }
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) {
+            return;
+        }
+
+        ItemStack held = event.getItemStack();
+        boolean cuffed = CuffLinks.isCuffed(player);
+        if (cuffed && held.is(TestHandcuffs.KEY.get())) {
+            CuffLinks.useKey(player, player);
+        } else if (!cuffed && player.isShiftKeyDown() && held.is(TestHandcuffs.HANDCUFFS.get())) {
+            CuffLinks.cuffSelf(player);
+        } else {
+            return;
+        }
+        event.setCancellationResult(InteractionResult.SUCCESS);
+        event.setCanceled(true);
+    }
+
+    private static boolean canTetherSelf(ServerPlayer player, ItemStack held) {
+        return player.isShiftKeyDown() && held.is(TestHandcuffs.HANDCUFFS.get()) && CuffLinks.isSelfCuffed(player);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -43,7 +74,11 @@ public final class ServerEvents {
             return;
         }
 
-        CuffLinks.use(actor, target, key, CuffPosition.fromLocalHit(target, event.getLocalPos()));
+        if (canTetherSelf(actor, held)) {
+            CuffLinks.tetherSelf(actor, target);
+        } else {
+            CuffLinks.use(actor, target, key, CuffPosition.fromLocalHit(target, event.getLocalPos()));
+        }
         event.setCancellationResult(InteractionResult.SUCCESS);
         event.setCanceled(true);
     }
